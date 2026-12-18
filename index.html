@@ -70,6 +70,12 @@ header p{color:#b8ab90;max-width:640px;margin:0 auto;line-height:1.6}
 .ring{width:190px;height:190px;position:relative;transform-style:preserve-3d;animation:ring 11s linear infinite}
 .ring div{position:absolute;inset:28px 58px;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;padding:8px;font-size:11px;font-weight:800;color:#fff}
 @keyframes ring{to{transform:rotateY(360deg)}}
+
+/* 13 liquid glass */
+.lglass{width:92%;border-radius:26px;padding:20px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 24px 44px rgba(0,0,0,.35);overflow:hidden}
+.lglass .track{display:flex;gap:14px;width:max-content;cursor:grab;touch-action:pan-y;user-select:none}
+.lglass .track div{width:104px;height:118px;border-radius:16px;padding:12px;font-weight:800;font-size:12px;color:#fff;display:flex;align-items:flex-end;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.lglass-bg{position:absolute;inset:0;background:radial-gradient(300px 200px at 20% 20%,#C9962C,#5C1A24 55%,#101c26)}
 footer{text-align:center;padding:0 6vw 60px;color:#8f846e;font-size:13px;line-height:1.7}
 </style></head><body>
 <header>
@@ -147,6 +153,14 @@ footer{text-align:center;padding:0 6vw 60px;color:#8f846e;font-size:13px;line-he
 <p>Looks ek ghumte hue 3D ring par, drag aur auto-rotate ke saath. Fashion try-the-look ke liye.</p>
 <div class="used">Used: Estyle runway concept · Reference: runway</div></div></div>
 
+
+<div class="card"><div class="stage"><div class="lglass-bg"></div>
+<div class="lglass"><div class="track" id="lg-track">
+<div>Boxes</div><div>Labels</div><div>Stickers</div><div>Cards</div><div>Bags</div><div>Tags</div>
+</div></div></div>
+<div class="meta"><div class="num">SKILL 13</div><h3>Liquid Glass Shelf</h3>
+<p>Sheeshe jaisa transparent panel, peeche ka rang blur ho ke dikhta hai, cards drag karke ghumte hain. Apple wala liquid glass feel.</p>
+<div class="used">Used: Shivay Prints redesign · Reference: liquidglass</div></div></div>
 </div>
 <footer>Doc Graphic personal skill library. Nayi skill seekhte hi yahan add ho jayegi.<br>
 Reference bolna hi kaafi hai: "Skill 01 wali animation lagao."</footer>
@@ -200,4 +214,10 @@ const ring=document.getElementById('ring');
   const d=document.createElement('div');d.textContent='LOOK '+(i+1);
   d.style.background=`linear-gradient(160deg,${c},#111)`;
   d.style.transform=`rotateY(${i*60}deg) translateZ(105px)`;ring.appendChild(d);});
+
+// liquid glass drag
+const lg=document.getElementById('lg-track');let lgx=0,lgdown=false,lgstart=0;
+lg.addEventListener('pointerdown',e=>{lgdown=true;lgstart=e.clientX-lgx;lg.setPointerCapture(e.pointerId);});
+lg.addEventListener('pointermove',e=>{if(!lgdown)return;lgx=Math.min(0,Math.max(-260,e.clientX-lgstart));lg.style.transform=`translateX(${lgx}px)`;});
+lg.addEventListener('pointerup',()=>lgdown=false);
 </script></body></html>
