@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doc Graphic — Animation & Skill Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:#0d0d0f;color:#f2ead9}
+header{padding:56px 6vw 30px;text-align:center}
+header .kick{letter-spacing:5px;color:#C9962C;font-size:12px}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(34px,6vw,62px);margin:12px 0}
+header p{color:#b8ab90;max-width:640px;margin:0 auto;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding:30px 6vw 70px}
+.card{background:#16161a;border:1px solid #2a2a30;border-radius:18px;overflow:hidden}
+.stage{height:230px;position:relative;overflow:hidden;background:radial-gradient(600px 300px at 50% 0%,#232028,#121215);display:flex;align-items:center;justify-content:center}
+.meta{padding:18px 20px 22px}
+.meta .num{color:#C9962C;font-weight:800;font-size:12px;letter-spacing:2px}
+.meta h3{font-size:19px;margin:5px 0 7px}
+.meta p{color:#b8ab90;font-size:13.5px;line-height:1.55}
+.meta .used{margin-top:10px;font-size:12px;color:#8f846e}
+.btn{background:#C9962C;color:#111;border:none;padding:11px 22px;border-radius:99px;font:700 13px Inter;cursor:pointer}
+.btn:active{transform:scale(.97)}
+/* 1 drop into bag */
+#bd-img{width:110px;height:150px;object-fit:cover;border-radius:10px;position:absolute;left:50%;top:26px;transform:translateX(-50%);z-index:1}
+#bd-bag{width:130px;position:absolute;left:50%;bottom:8px;transform:translateX(-50%) translateY(26px) scale(.85);opacity:0;transition:all .55s cubic-bezier(.2,.9,.3,1.25);z-index:2;filter:drop-shadow(0 18px 26px rgba(0,0,0,.5))}
+#bd-bag.show{opacity:1;transform:translateX(-50%)}
+#bd-bag.wig{animation:wig .5s ease}
+@keyframes wig{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-2.4deg)}55%{transform:translateX(-50%) rotate(2deg)}80%{transform:translateX(-50%) rotate(-1deg)}}
+#bd-btn{position:absolute;right:16px;bottom:16px;z-index:3}
+/* 2 monument */
+.monument{font-family:'Playfair Display',serif;font-size:44px;letter-spacing:4px;display:flex}
+.monument span{background:linear-gradient(110deg,#8a6414,#e9c87e 40%,#fff3cf 50%,#e9c87e 60%,#8a6414);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 3.5s ease-in-out infinite;display:inline-block}
+@keyframes sheen{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+/* 3 coverflow */
+.flow{display:flex;gap:0;perspective:900px}
+.flow div{width:86px;height:128px;border-radius:10px;margin:0 -14px;display:flex;align-items:flex-end;padding:10px;font-weight:800;font-size:12px;color:#fff;transition:transform .5s}
+.flow div:nth-child(1){background:linear-gradient(160deg,#5C1A24,#2b0d12);transform:rotateY(42deg) scale(.86)}
+.flow div:nth-child(2){background:linear-gradient(160deg,#C9962C,#7a5510);transform:rotateY(24deg) scale(.95)}
+.flow div:nth-child(3){background:linear-gradient(160deg,#274156,#101c26);transform:scale(1.08);z-index:2}
+.flow div:nth-child(4){background:linear-gradient(160deg,#3d5a3a,#16240f);transform:rotateY(-24deg) scale(.95)}
+.flow div:nth-child(5){background:linear-gradient(160deg,#6b4a8a,#2c1c40);transform:rotateY(-42deg) scale(.86)}
+/* 4 tilt */
+.tilt{width:150px;height:190px;border-radius:14px;background:linear-gradient(160deg,#2b2b31,#17171b);border:1px solid #3a3a42;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;color:#E9C87E;transform-style:preserve-3d;will-change:transform}
+/* 5 marquee */
+.marq{white-space:nowrap;overflow:hidden;width:100%}
+.marq div{display:inline-block;animation:marq 12s linear infinite;font-family:'Playfair Display',serif;font-size:30px;color:#E9C87E}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* 6 ken burns */
+.kb{width:100%;height:100%;object-fit:cover;animation:kb 9s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.22) translate(-3%,3%)}}
+/* 7 glitch */
+.glitch{font-weight:800;font-size:40px;letter-spacing:3px;position:relative}
+.glitch:hover{animation:gl .35s steps(2) infinite}
+@keyframes gl{0%{transform:translate(0);text-shadow:3px 0 #e0245e,-3px 0 #19c2c2}50%{transform:translate(-3px,2px);text-shadow:-3px 0 #e0245e,3px 0 #19c2c2}100%{transform:translate(2px,-2px)}}
+/* 8 counter */
+.counter{font-size:56px;font-weight:800;color:#E9C87E}
+/* 9 shine sweep */
+.shine{width:160px;height:200px;border-radius:14px;overflow:hidden;position:relative}
+.shine img{width:100%;height:100%;object-fit:cover}
+.shine:after{content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .8s}
+.shine:hover:after{left:130%}
+/* 10 drawer */
+.drawer-demo{width:82%;height:170px;background:#1c1c20;border-radius:14px;position:relative;overflow:hidden}
+.drawer-demo .panel{position:absolute;top:0;right:0;width:62%;height:100%;background:#f7efdd;color:#2B1A12;padding:18px;transform:translateX(105%);transition:transform .55s cubic-bezier(.2,.8,.25,1)}
+.drawer-demo.open .panel{transform:none}
+.drawer-demo .panel b{font-family:'Playfair Display',serif;font-size:20px}
+/* 11 sticker */
+.sticker{position:absolute;padding:10px 18px;border-radius:99px;font-weight:800;cursor:grab;user-select:none;touch-action:none;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+/* 12 runway ring */
+.ring{width:190px;height:190px;position:relative;transform-style:preserve-3d;animation:ring 11s linear infinite}
+.ring div{position:absolute;inset:28px 58px;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;padding:8px;font-size:11px;font-weight:800;color:#fff}
+@keyframes ring{to{transform:rotateY(360deg)}}
+footer{text-align:center;padding:0 6vw 60px;color:#8f846e;font-size:13px;line-height:1.7}
+</style></head><body>
+<header>
+<div class="kick">DOC GRAPHIC · PERSONAL LIBRARY</div>
+<h1>Animation &amp; Skill Library</h1>
+<p>Har animation jo hum seekh chuke hain, ek jagah live demo ke saath. Jab kisi client ke liye chahiye ho, bas number bol do, wahi animation lag jayegi.</p>
+</header>
+<div class="grid">
+
+<div class="card"><div class="stage">
+<img id="bd-img" src="product.jpg"><img id="bd-bag" src="bag.png">
+<button class="btn" id="bd-btn">Add to Bag</button></div>
+<div class="meta"><div class="num">SKILL 01</div><h3>Drop Into Bag</h3>
+<p>Branded shopping bag pop hota hai, product photo chhoti ho ke bag ke andar drop ho jati hai, bag wiggle karta hai.</p>
+<div class="used">Used: Estyle Hub live store · Reference: bagdrop</div></div></div>
+
+<div class="card"><div class="stage"><div class="monument" id="mon"></div></div>
+<div class="meta"><div class="num">SKILL 02</div><h3>Liquid Metal Monument</h3>
+<p>Bade brand naam par gold sheen behta hai, letters scatter se fly-in hote hain, pointer paas aane par letters uthte hain.</p>
+<div class="used">Used: Estyle Hub footer · Reference: monument</div></div></div>
+
+<div class="card"><div class="stage"><div class="flow">
+<div>HOT 1</div><div>HOT 2</div><div>HOT 3</div><div>HOT 4</div><div>HOT 5</div></div></div>
+<div class="meta"><div class="num">SKILL 03</div><h3>3D Coverflow</h3>
+<p>Products 3D ghumti hui shelf par, beech wala bada, side wale ghume hue. Auto-slide bhi hota hai.</p>
+<div class="used">Used: Demo store Hot Drops, Veltrix shelf · Reference: coverflow</div></div></div>
+
+<div class="card"><div class="stage"><div class="tilt" id="tilt">Hover me</div></div>
+<div class="meta"><div class="num">SKILL 04</div><h3>3D Tilt Card</h3>
+<p>Card mouse ya finger ke saath 3D me jhukta hai, light bhi saath chalti hai. Gallery aur product cards ke liye.</p>
+<div class="used">Used: LaSanya demo gallery · Reference: tilt</div></div></div>
+
+<div class="card"><div class="stage"><div class="marq"><div>PURE PAITHANI ✦ WEAVER DIRECT ✦ FACTORY PRICE ✦ PURE PAITHANI ✦ WEAVER DIRECT ✦ FACTORY PRICE ✦&nbsp;</div></div></div>
+<div class="meta"><div class="num">SKILL 05</div><h3>Marquee Strip</h3>
+<p>Chalti hui patti par brand ki khaasiyat, offers ya categories. Hero ke neeche sabse achhi lagti hai.</p>
+<div class="used">Used: LaSanya, boutique demos · Reference: marquee</div></div></div>
+
+<div class="card"><div class="stage"><img class="kb" src="product.jpg"></div>
+<div class="meta"><div class="num">SKILL 06</div><h3>Ken Burns Zoom</h3>
+<p>Photo dheere dheere zoom aur pan hoti hai, hero section zinda lagta hai bina video ke.</p>
+<div class="used">Used: Dark studio demos · Reference: kenburns</div></div></div>
+
+<div class="card"><div class="stage"><div class="glitch">STUDIO</div></div>
+<div class="meta"><div class="num">SKILL 07</div><h3>Glitch Hover</h3>
+<p>Heading par hover karte hi rang-biranga glitch. Tattoo, streetwear, bold brands ke liye.</p>
+<div class="used">Used: LaSanya V2 dark · Reference: glitch</div></div></div>
+
+<div class="card"><div class="stage" style="flex-direction:column;gap:8px"><div class="counter" id="counter">0</div><button class="btn" id="count-btn">Run counter</button></div>
+<div class="meta"><div class="num">SKILL 08</div><h3>Animated Counter</h3>
+<p>Numbers gin gin kar badhte hain: saal, customers, orders. Trust banane ke liye best.</p>
+<div class="used">Used: LaSanya stats · Reference: counter</div></div></div>
+
+<div class="card"><div class="stage"><div class="shine"><img src="product.jpg"></div></div>
+<div class="meta"><div class="num">SKILL 09</div><h3>Shine Sweep</h3>
+<p>Product photo par hover karte hi roshni ki lehar guzarti hai. Jewellery aur premium products ke liye.</p>
+<div class="used">Used: Athiiya jewellery demo · Reference: shine</div></div></div>
+
+<div class="card"><div class="stage"><div class="drawer-demo" id="drawer-demo">
+<button class="btn" id="drawer-btn" style="position:absolute;left:16px;bottom:16px">Open bag</button>
+<div class="panel"><b>Your bag</b><p style="margin-top:10px;font-size:13px">1 item<br>Subtotal ₹14,999</p></div></div></div>
+<div class="meta"><div class="num">SKILL 10</div><h3>Slide-Over Cart Drawer</h3>
+<p>Bag side se slide ho ke khulta hai, page chhode bina checkout. Har store demo me hai.</p>
+<div class="used">Used: Athiiya, Demo store · Reference: drawer</div></div></div>
+
+<div class="card"><div class="stage" id="sticker-stage">
+<div class="sticker" style="background:#f6c6d8;color:#5C1A24;left:36px;top:44px;transform:rotate(-7deg)">drag me</div>
+<div class="sticker" style="background:#bfe3cf;color:#123524;right:44px;top:96px;transform:rotate(6deg)">new drop</div>
+<div class="sticker" style="background:#d9c8f5;color:#2c1c40;left:90px;bottom:38px;transform:rotate(-3deg)">handmade</div></div>
+<div class="meta"><div class="num">SKILL 11</div><h3>Draggable Stickers</h3>
+<p>Playful stickers jo visitor khud ghaseet sakta hai. Young aur cute brands ke liye.</p>
+<div class="used">Used: LaSanya V3 pastel · Reference: stickers</div></div></div>
+
+<div class="card"><div class="stage" style="perspective:900px"><div class="ring" id="ring"></div></div>
+<div class="meta"><div class="num">SKILL 12</div><h3>Runway 3D Ring</h3>
+<p>Looks ek ghumte hue 3D ring par, drag aur auto-rotate ke saath. Fashion try-the-look ke liye.</p>
+<div class="used">Used: Estyle runway concept · Reference: runway</div></div></div>
+
+</div>
+<footer>Doc Graphic personal skill library. Nayi skill seekhte hi yahan add ho jayegi.<br>
+Reference bolna hi kaafi hai: "Skill 01 wali animation lagao."</footer>
+<script>
+// monument letters
+const mon=document.getElementById('mon');
+'ESTYLE'.split('').forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.animationDelay=(i*-0.35)+'s';mon.appendChild(s);});
+mon.addEventListener('pointermove',e=>{
+  [...mon.children].forEach(s=>{const r=s.getBoundingClientRect();
+    const d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));
+    const lift=Math.max(0,1-d/150);s.style.transform=`translateY(${-14*lift}px) scale(${1+0.16*lift})`;});});
+mon.addEventListener('pointerleave',()=>[...mon.children].forEach(s=>s.style.transform=''));
+// drop into bag
+const bdImg=document.getElementById('bd-img'),bdBag=document.getElementById('bd-bag');
+document.getElementById('bd-btn').onclick=()=>{
+  bdBag.classList.add('show');
+  setTimeout(()=>{bdImg.style.transition='all .85s cubic-bezier(.55,-0.1,.35,1)';
+    bdImg.style.transform='translateX(-50%) translateY(96px) scale(.34) rotate(-4deg)';bdImg.style.opacity=0;},420);
+  setTimeout(()=>bdBag.classList.add('wig'),1180);
+  setTimeout(()=>{bdBag.classList.remove('show','wig');
+    setTimeout(()=>{bdImg.style.transition='none';bdImg.style.transform='translateX(-50%)';bdImg.style.opacity=1;},500);},2100);
+};
+// tilt
+const tilt=document.getElementById('tilt');
+tilt.parentElement.addEventListener('pointermove',e=>{
+  const r=tilt.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  tilt.style.transform=`rotateY(${x*26}deg) rotateX(${-y*26}deg)`;});
+tilt.parentElement.addEventListener('pointerleave',()=>tilt.style.transform='');
+// counter
+document.getElementById('count-btn').onclick=()=>{
+  const el=document.getElementById('counter');let n=0;
+  const t=setInterval(()=>{n+=Math.ceil((3000-n)/14);if(n>=3000){n=3000;clearInterval(t);}
+    el.textContent=n.toLocaleString('en-IN')+'+';},40);};
+// drawer
+document.getElementById('drawer-btn').onclick=()=>{
+  document.getElementById('drawer-demo').classList.toggle('open');};
+// stickers drag
+document.querySelectorAll('.sticker').forEach(st=>{
+  st.addEventListener('pointerdown',e=>{
+    st.setPointerCapture(e.pointerId);
+    const r=st.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;
+    const stage=document.getElementById('sticker-stage').getBoundingClientRect();
+    const move=ev=>{st.style.left=(ev.clientX-stage.left-ox)+'px';st.style.top=(ev.clientY-stage.top-oy)+'px';
+      st.style.right='auto';st.style.bottom='auto';};
+    const up=()=>{st.removeEventListener('pointermove',move);st.removeEventListener('pointerup',up);};
+    st.addEventListener('pointermove',move);st.addEventListener('pointerup',up);});});
+// runway ring
+const ring=document.getElementById('ring');
+['#5C1A24','#C9962C','#274156','#3d5a3a','#6b4a8a','#8a2a35'].forEach((c,i)=>{
+  const d=document.createElement('div');d.textContent='LOOK '+(i+1);
+  d.style.background=`linear-gradient(160deg,${c},#111)`;
+  d.style.transform=`rotateY(${i*60}deg) translateZ(105px)`;ring.appendChild(d);});
+</script></body></html>
